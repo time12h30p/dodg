@@ -34,7 +34,7 @@ small{opacity:.7;display:block}
 .col button.on{background:var(--c);color:#000}
 @keyframes float{0%,100%{translate:0 0}25%{translate:4px -3px}50%{translate:0 4px}75%{translate:-4px -2px}}
 .col i{width:3px;height:36px;margin:4px 0;opacity:.3;flex:none;background:repeating-linear-gradient(var(--c) 0 6px,transparent 6px 12px);animation:flow 1.2s linear infinite}.col i.on{opacity:1}
-@keyframes flow{to{background-position:0 36px}}
+@keyframes flow{to{translate:0 36px}}
 @media (prefers-reduced-motion:reduce){.col i,.col button{animation:none}}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}.tabs button{padding:6px 8px;font-size:12px}
 .tree{justify-content:center}
@@ -48,12 +48,13 @@ small{opacity:.7;display:block}
 @keyframes wire{to{stroke-dashoffset:-36}}
 @media (prefers-reduced-motion:reduce){.wires line{animation:none}}
 .tabs .glitch{opacity:.8;cursor:not-allowed;position:relative}
-.tabs .glitch::before,.tabs .glitch::after{content:attr(data-t);position:absolute;inset:-2px;padding:6px 8px;border:2px solid;border-color:inherit;background:#000;clip-path:inset(100% 0 0 0);animation:chip 1.2s steps(1) infinite}
-.tabs .glitch::before{color:transparent;border-color:#000}
-.tabs .glitch::after{animation:chip 1.2s steps(1) infinite,shift 1.2s steps(1) infinite}
-.tabs .glitch:nth-child(even)::before,.tabs .glitch:nth-child(even)::after{animation-delay:-.45s}
-@keyframes chip{0%{clip-path:inset(0 60% 55% 0)}25%{clip-path:inset(55% 0 0 55%)}50%{clip-path:inset(0 0 60% 65%)}75%{clip-path:inset(50% 65% 0 0)}}
-@keyframes shift{0%{translate:-5px -4px}25%{translate:6px 4px}50%{translate:5px -4px}75%{translate:-6px 4px}}
+.tabs .glitch::before,.tabs .glitch::after{content:attr(data-t);position:absolute;inset:-2px;padding:6px 8px;border:2px solid;border-color:inherit;background:#000;clip-path:inset(40% 0 42% 0)}
+.tabs .glitch::before{color:transparent;border-color:#000;animation:strip .8s steps(1) infinite}
+.tabs .glitch::after{animation:strip .8s steps(1) infinite,jerk .8s steps(1) infinite}
+.tabs .glitch:nth-child(3n)::before,.tabs .glitch:nth-child(3n)::after{animation-duration:.65s}
+.tabs .glitch:nth-child(even)::before,.tabs .glitch:nth-child(even)::after{animation-delay:-.3s}
+@keyframes strip{0%{clip-path:inset(12% 0 70% 0)}13%{clip-path:inset(63% 0 22% 0)}27%{clip-path:inset(38% 0 48% 0)}41%{clip-path:inset(78% 0 6% 0)}52%{clip-path:inset(4% 0 82% 0)}66%{clip-path:inset(50% 0 31% 0)}79%{clip-path:inset(26% 0 60% 0)}90%{clip-path:inset(70% 0 17% 0)}}
+@keyframes jerk{0%{translate:-6px 0}13%{translate:5px 0}27%{translate:8px 0}41%{translate:-4px 0}52%{translate:7px 0}66%{translate:-8px 0}79%{translate:3px 0}90%{translate:-5px 0}}
 @media (prefers-reduced-motion:reduce){.tabs .glitch::before,.tabs .glitch::after{animation:none}}
 #game.over>.row:first-child,#game.over #hp,#game.over #msg,#game.over #sk,#game.over #en{visibility:hidden}
 #game.load #joy{visibility:hidden}
@@ -66,14 +67,22 @@ small{opacity:.7;display:block}
 .col button:not(.on):not(.lock){filter:brightness(.6)}.col button.lock{border-color:#555!important;background:#222}
 .br{position:relative;width:84px;height:0;flex:none}.br svg{position:absolute;left:42px;top:-33px;overflow:visible;stroke:var(--c);stroke-width:3;stroke-dasharray:6 6}.br line{animation:wire 1.2s linear infinite}
 .col .br button{position:absolute;left:124px;top:5px;margin:0}.br small{position:absolute;left:106px;top:62px;width:80px}
+.col i{position:relative;overflow:hidden;background:none;animation:none}.col i::before{content:"";position:absolute;left:0;right:0;top:-36px;bottom:0;background:repeating-linear-gradient(var(--c) 0 6px,transparent 6px 12px);animation:flow 1.2s linear infinite;animation-delay:var(--t,0s)}
+@media (prefers-reduced-motion:reduce){.col i::before{animation:none}}
+.col i:has(+button.on){opacity:1;overflow:visible}.col i:has(+button.on)::before{top:0;animation:none;translate:none;background:var(--c);box-shadow:0 0 8px 1px var(--c)}
+.br:has(button.on) line,.col.wide:has(.fork>.col:first-child>button:first-of-type.on) .wires line:first-child,.col.wide:has(.fork>.col:last-child>button.on) .wires line:last-child{stroke-dasharray:none;animation:none;filter:drop-shadow(0 0 4px #fff)}
+#menu .row{flex-wrap:wrap}.slot{display:flex;gap:8px;align-items:center;margin-top:8px}.slot span.n{flex:1;text-align:left}
+.unfold{animation:unfold .35s ease-out both}@keyframes unfold{0%{clip-path:inset(calc(50% - 1px) 50%);background:#fff}45%{clip-path:inset(calc(50% - 1px) 0);background:#fff}100%{clip-path:inset(0);background:#000}}
+.ty{opacity:0;animation:ty 0s forwards}@keyframes ty{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.unfold{animation:none}.ty{animation:none;opacity:1}}
 </style>
 </head>
 <body>
 <main id="menu">
- <h1>◼ Dodg</h1>
+ <h1>â¼ Dodg</h1>
  <div class="row"><button id="pc">PC: WASD / Arrows</button><button id="pe">PE: Joystick</button></div>
  <button id="start">Start</button>
- <div class="row"><button id="bStat">Stat</button><button id="bSkill">Skills</button><button id="bMod">Modifier</button><button id="bTree">Skill Tree</button></div>
+ <div class="row"><button id="bStat">Stat</button><button id="bSkill">Skills</button><button id="bMod">Modifier</button><button id="bTree">Upgrade</button><button id="bSave">Save</button></div>
  <button id="reset">Reset game</button>
  <small id="cs">Progress saved on this device</small>
  <div id="panel"></div>
@@ -111,27 +120,38 @@ const SK={
 };
 const TYPES=[['det','Determination','#f44'],['bra','Bravery','#f90'],['jus','Justice','#fe3'],['kin','Kindness','#4d4'],['pat','Patience','#3ee'],['int','Integrity','#48f'],['per','Perseverance','#b6f']],COST=[5,20,50];
 const WAVE=20,R=.3;
-let S={tree:{},lv:1,xp:0,best:0,games:0,sp:0,own:[],slots:['dash'],mode:matchMedia('(pointer:coarse)').matches?'pe':'pc'};
+let S={saves:[null,null,null],tree:{},lv:1,xp:0,best:0,games:0,sp:0,own:[],slots:['dash'],mode:matchMedia('(pointer:coarse)').matches?'pe':'pc'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('ndht')))}catch(e){}
 if(!S.v){const up=a=>a.map(k=>k=='bra2'?'bra1':k);S.own=up(S.own);S.slots=up(S.slots);S.v=1}S.slots=S.slots.filter(k=>SK[k]);
 let cloud=null,pushT=0;
 const local=()=>{try{localStorage.setItem('ndht',JSON.stringify(S))}catch(e){}};
 const note=t=>$('cs').textContent=t;
 function save(){S.ts=Date.now();local();if(!cloud)return;clearTimeout(pushT);pushT=setTimeout(async()=>{try{await cloud.set({json:JSON.stringify(S)});note('Progress saved to your account')}catch(e){note('Account save failed, saved on this device')}},800)}
-async function cloudLoad(){const t0=S.ts||0;try{
- const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
- const ref=db.doc('data/users/'+id+'/save'),snap=await ref.get();if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
- if(snap.exists){const d=JSON.parse(snap.data().json);if((d.ts||0)>t0){Object.assign(S,d);S.slots=S.slots.filter(k=>SK[k]);local()}}
- cloud=ref;note('Progress saved to your account');if(!G)menu();if(!snap.exists&&t0)save();
-}catch(e){}}
+async function cloudLoad(){const t0=S.ts||0,m=$('menu');m.inert=true;note('Loading account save...');
+ let open=false;const done=()=>{m.inert=false},timer=setTimeout(done,8000);
+ try{
+ const db=await claude.use('db'),user=await claude.use('user');if(db&&user){const id=await user.id();if(id){
+ const ref=db.doc('data/users/'+id+'/save'),snap=await ref.get();
+ if((S.ts||0)!==t0){note('Saved on this device. Reload to sync your account');open=true}
+ else if(snap.exists||!(snap.metadata&&snap.metadata.fromCache)){
+  if(snap.exists){const d=JSON.parse(snap.data().json);if((d.ts||0)>t0){Object.assign(S,d);S.slots=S.slots.filter(k=>SK[k]);local()}}
+  cloud=ref;open=true;note('Progress saved to your account');if(!G)menu();if(!snap.exists&&t0)save()}}}
+ }catch(e){}
+ clearTimeout(timer);done();if(!open)note('Progress saved on this device')}
 const dcd=()=>3-(S.tree.mob?2:0)-(S.tree.quick?.5:0);
 const tl=id=>id=='det'?(S.tree.vow?1:0)+(S.tree.breaking?1:0):S.tree[id]||0;
 const maxHp=()=>20+2*(S.lv-1);
 let G=null,keys={},joy={x:0,y:0},tab='',sel='',tt='base',mk=false,last=0;
 
+function stash(){if(!G)return;if(!G.dead){if(G.jd)endJ();S.run={wave:G.rest>0?G.wave+1:G.wave,hp:G.hp,cd:G.rest>0?{...G.cd,det1:0}:G.cd,ch:G.ch,oath:G.rest>0?false:G.oath};
+ if(!(G.rest>0))S.run.snap=JSON.stringify(G,(k,v)=>v instanceof Set?{set:[...v].map(f=>G.foes.indexOf(f))}:k=='own'?G.foes.indexOf(v):v)}save()}
+function fx(el){if(!el)return;el.classList.add('unfold');let i=0;const walk=n=>{for(const c of Array.from(n.childNodes)){if(c.nodeType!==3){walk(c);continue}const g=document.createDocumentFragment();for(const ch of c.textContent){const s=document.createElement('span');s.className='ty';s.textContent=ch;s.style.animationDelay=(.35+i++*.012)+'s';g.append(s)}c.replaceWith(g)}};walk(el)}
+let warn=-1;
+function loadSlot(i){const v=S.saves[i];S.run=JSON.parse(JSON.stringify(v.run));S.lv=v.lv;S.xp=v.xp;warn=-1;save();menu()}
+function showTip(p,b,h){p.querySelector('#inf')?.remove();p.querySelectorAll('.col button').forEach(x=>x.style.outline='');b.style.outline='3px solid #888';p.querySelector('.tree').insertAdjacentHTML('afterend',h);fx(p.querySelector('#inf'))}
 function menu(){
  if(S.tree.det){S.sp+=3*S.tree.det;delete S.tree.det}
- if(G){if(!G.dead)S.run={wave:G.rest>0?G.wave+1:G.wave,hp:G.hp,cd:G.rest>0?{...G.cd,det1:0}:G.cd,ch:G.ch,oath:G.rest>0?false:G.oath};save()}
+ if(G)stash();
  $('start').textContent=S.run?`Continue (wave ${S.run.wave})`:'Start';
  G=null;$('reset').textContent='Reset game';$('menu').hidden=false;$('game').hidden=true;
  $('pc').classList.toggle('on',S.mode=='pc');$('pe').classList.toggle('on',S.mode=='pe');
@@ -144,7 +164,7 @@ function menu(){
  if(tab=='mod'&&mk){
   const cur=S.run?S.run.wave:1,box='style="width:100%;background:#000;color:#fff;border:2px solid #fff;padding:8px;font:inherit;margin:4px 0 8px"';
   p.innerHTML=`<label>Level<input id="mL" type="number" min="1" max="999" value="${S.lv}" ${box}></label><label>Wave<input id="mW" type="number" min="1" max="999" value="${cur}" ${box}></label><label>Skill Points<input id="mS" type="number" min="0" max="9999" value="${S.sp}" ${box}></label><button id="mGo" style="width:100%">Apply</button>`;
-  $('mGo').onclick=()=>{const n=(id,a,b)=>Math.max(a,Math.min(b,Math.floor(+$(id).value)||a)),w=n('mW',1,999),lv=n('mL',1,999);if(lv!=S.lv){S.lv=lv;S.xp=0;if(S.run)S.run.hp=maxHp()}S.sp=n('mS',0,9999);if(w!=cur)S.run=w>1?{wave:w,hp:maxHp(),cd:{},ch:3,oath:false}:null;save();menu();$('mGo').textContent='Applied'};
+  $('mGo').onclick=()=>{const n=(id,a,b)=>Math.max(a,Math.min(b,Math.floor(+$(id).value)||a)),w=n('mW',1,999),lv=n('mL',1,999);if(lv!=S.lv){S.lv=lv;S.xp=0;if(S.run){S.run.hp=maxHp();delete S.run.snap}}S.sp=n('mS',0,9999);if(w!=cur)S.run=w>1?{wave:w,hp:maxHp(),cd:{},ch:3,oath:false}:null;save();menu();$('mGo').textContent='Applied'};
  }
  if(tab=='tree'){
   p.innerHTML=`<p>Skill Points: ${S.sp}</p><div class="tabs"></div><div class="tree"></div>`;let info='';const row=p.lastChild,bar=row.previousSibling;
@@ -153,9 +173,10 @@ function menu(){
    const n=tl(id),first=S.own.includes(id+'1'),det=id=='det';
    row.insertAdjacentHTML('beforeend',`<div class="col" style="--c:${color}"><p style="color:${color}">${name}</p></div>`);const box=row.lastChild;
    const end=(k,on,reach)=>{const b=document.createElement('button');b.disabled=true;b.className=on?'end on':reach?'end':'end lock';b.style.borderColor=color;b.innerHTML=on||reach?`<span>${SK[k].n}</span>`:'';box.append(b)};
-   const node=(host,key,label,cost,got,req,buy,desc)=>{const b=document.createElement('button'),ok=got||req;b.className=got?'node on':ok?'node':'node lock';b.disabled=!ok;b.style.borderColor=color;b.innerHTML=ok?`<span>${got?'✓':cost+' SP'}</span>`:'';
-    if(ok&&sel==key){b.style.outline='3px solid #888';info=`<div style="position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#000;border:2px solid ${color};padding:10px;margin-top:10px"><b style="color:${color}">${label}</b><br>${desc}<small>${got?'Unlocked':S.sp<cost?`Need ${cost} SP`:`Tap again to unlock (${cost} SP)`}</small></div>`}
-    b.onclick=()=>{if(sel!=key){sel=key;menu();return}if(!got&&req&&S.sp>=cost){S.sp-=cost;buy();save();menu()}};
+   const node=(host,key,label,cost,got,req,buy,desc)=>{const b=document.createElement('button'),ok=got||req;b.className=got?'node on':ok?'node':'node lock';b.disabled=!ok;b.style.borderColor=color;b.innerHTML=ok?`<span>${got?'â':cost+' SP'}</span>`:'';
+    const tip=`<div id="inf" style="position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#000;border:2px solid ${color};padding:10px;margin-top:10px"><b style="color:${color}">${label}</b><br>${desc}<small>${got?'Unlocked':S.sp<cost?`Need ${cost} SP`:`Tap again to unlock (${cost} SP)`}</small></div>`;
+    if(ok&&sel==key){b.style.outline='3px solid #888';info=tip}
+    b.onclick=()=>{if(sel!=key){sel=key;showTip(p,b,tip);return}if(!got&&req&&S.sp>=cost){S.sp-=cost;buy();save();menu()}};
     host.append(b);return ok};
    end(id+'1',first,true);
    for(let j=0;j<2;j++){
@@ -166,6 +187,9 @@ function menu(){
      if(node(br,'punish','Punishment',25,!!S.tree.punish,!!S.tree.breaking,()=>S.tree.punish=1,'After breaking Oath: +25% damage dealt and +25% damage taken for the wave.'))br.insertAdjacentHTML('beforeend','<small>Punishment</small>')}
     if(det&&ok)box.insertAdjacentHTML('beforeend',`<small>${label}</small>`)}
    box.insertAdjacentHTML('beforeend',`<i class="${n>=2?'on':''}"></i>`);end(id+'2',S.own.includes(id+'2'),n>=2);
+   const has2=S.own.includes(id+'2'),m=S.tree[id+'_2']||0;
+   for(let j=0;j<2;j++){box.insertAdjacentHTML('beforeend',`<i class="${(j?m>=1:has2)?'on':''}"></i>`);node(box,'m'+id+j,`${name} node ${j+3}`,3,m>j,has2&&n>=2&&m==j,()=>S.tree[id+'_2']=j+1,'')}
+   box.insertAdjacentHTML('beforeend',`<i class="${m>=2?'on':''}"></i>`);end(id+'3',S.own.includes(id+'3'),has2&&m>=2);
   }
   row.scrollLeft=sl;
   if(tt=='base'){
@@ -173,9 +197,10 @@ function menu(){
    const fork=row.lastChild.lastChild,left=fork.children[0],right=fork.children[1];
    const node=(box,key,label,cost,req,desc)=>{const got=!!S.tree[key],id='n'+key,b=document.createElement('button');
     if(box.children.length)box.insertAdjacentHTML('beforeend',`<i class="${req?'on':''}"></i>`);
-    b.style.borderColor='#fff';b.className=got?'node on':'node';b.innerHTML=`<span>${got?'✓':cost+' SP'}</span>`;
-    if(sel==id){b.style.outline='3px solid #888';info=`<div style="position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#000;border:2px solid #fff;padding:10px;margin-top:10px"><b>${label}</b><br>${desc}<small>${got?'Unlocked':!req?'Unlock the previous node first':S.sp<cost?`Need ${cost} SP`:`Tap again to unlock (${cost} SP)`}</small></div>`}
-    b.onclick=()=>{if(sel!=id){sel=id;menu();return}if(!got&&req&&S.sp>=cost){S.sp-=cost;S.tree[key]=1;save();menu()}};
+    b.style.borderColor='#fff';b.className=got?'node on':'node';b.innerHTML=`<span>${got?'â':cost+' SP'}</span>`;
+    const tip=`<div id="inf" style="position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#000;border:2px solid #fff;padding:10px;margin-top:10px"><b>${label}</b><br>${desc}<small>${got?'Unlocked':!req?'Unlock the previous node first':S.sp<cost?`Need ${cost} SP`:`Tap again to unlock (${cost} SP)`}</small></div>`;
+    if(sel==id){b.style.outline='3px solid #888';info=tip}
+    b.onclick=()=>{if(sel!=id){sel=id;showTip(p,b,tip);return}if(!got&&req&&S.sp>=cost){S.sp-=cost;S.tree[key]=1;save();menu()}};
     box.append(b);if(got||req)box.insertAdjacentHTML('beforeend',`<small>${label}</small>`);else{b.className='node lock';b.disabled=true;b.innerHTML=''}};
    node(left,'mob','Mobility',3,true,'Dash recharges 2s faster.');
    node(left,'quick','Quickdash',10,!!S.tree.mob,'Dash recharges another 0.5s faster.');
@@ -184,12 +209,22 @@ function menu(){
   p.insertAdjacentHTML('beforeend',info);
   if(!mk)p.insertAdjacentHTML('beforeend','<small>Other branches need Modifier access</small>');
  }
+ if(tab=='save'){
+  const cur=S.run?S.run.wave:1;p.innerHTML=`<p>Current: Wave ${cur} | Lv ${S.lv}</p>`;
+  S.saves.forEach((v,i)=>{const row=document.createElement('div');row.className='slot';row.innerHTML=`<span class="n">${i+1}. ${v?`Wave ${v.wave} | Lv ${v.lv}`:'Empty'}</span>`;
+   const btn=(label,off,act)=>{const b=document.createElement('button');b.textContent=label;b.disabled=off;b.onclick=act;row.append(b)};
+   btn('SAVE',false,()=>{S.saves[i]={wave:cur,lv:S.lv,xp:S.xp,run:S.run?JSON.parse(JSON.stringify(S.run)):null};warn=-1;save();menu()});
+   btn('LOAD',!v,()=>{if(v.wave<cur&&!S.saves.some(q=>q&&q.wave==cur)){warn=i;menu()}else loadSlot(i)});p.append(row)});
+  if(warn>=0&&S.saves[warn]){const d=document.createElement('div');d.style.cssText='border:2px solid #fff;background:#000;padding:10px;margin-top:10px';d.innerHTML=`<b>Warning</b><br>Wave ${cur} is not saved.<br>Loading wave ${S.saves[warn].wave} will lose it.`;
+   const row=document.createElement('div');row.className='row';for(const [label,act] of [['Load anyway',()=>loadSlot(warn)],['Cancel',()=>{warn=-1;menu()}]]){const b=document.createElement('button');b.textContent=label;b.onclick=act;row.append(b)}
+   p.append(d);fx(d);p.append(row)}
+ }
  if(tab=='skill'){
   p.innerHTML=`<p>Skill Points: ${S.sp}. Slots: ${S.slots.length}/3</p>`;
   const row=(name,color)=>{p.insertAdjacentHTML('beforeend',`<p style="color:${color};margin-top:10px">${name}</p><div class="grid"></div>`);return p.lastChild};
   let info='';
-  const add=(box,k,cost,color)=>{const s=SK[k],b=document.createElement('button'),i=S.slots.indexOf(k),own=!cost||S.own.includes(k);const need=!own&&k.endsWith('2')&&tl(k.slice(0,3))<2;
-   b.style.borderColor=color;b.className=i<0?'sq':'sq on';b.title=s?s.d:'';b.disabled=!s;if(sel==k&&s){b.style.outline='3px solid #888';info=`<div style="position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#000;border:2px solid ${color};padding:10px;margin-top:10px"><b style="color:${color}">${s.n}</b><br>${s.d}<small>${!own?(need?'Unlock 2 Skill Tree nodes first':S.sp<cost?`Need ${cost} SP`:`Tap again to unlock (${cost} SP)`):i>=0?'Tap again to remove':S.slots.length<3?'Tap again to equip':'All 3 slots are full'}</small></div>`}
+  const add=(box,k,cost,color)=>{const s=SK[k],b=document.createElement('button'),i=S.slots.indexOf(k),own=!cost||S.own.includes(k);const tp=k.slice(0,3),need=!own&&(k.endsWith('2')&&tl(tp)<2||k.endsWith('3')&&!(S.own.includes(tp+'2')&&tl(tp)>=2&&(S.tree[tp+'_2']||0)>=2));
+   b.style.borderColor=color;b.className=i<0?'sq':'sq on';b.title=s?s.d:'';b.disabled=!s;if(sel==k&&s){b.style.outline='3px solid #888';info=`<div id="inf" style="position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#000;border:2px solid ${color};padding:10px;margin-top:10px"><b style="color:${color}">${s.n}</b><br>${s.d}<small>${!own?(need?(k.endsWith('3')?'Needs the tier 2 skill and both Upgrade nodes after it':'Unlock 2 Upgrade nodes first'):S.sp<cost?`Need ${cost} SP`:`Tap again to unlock (${cost} SP)`):i>=0?'Tap again to remove':S.slots.length<3?'Tap again to equip':'All 3 slots are full'}</small></div>`}
    b.innerHTML=s?`${s.n}<small>${own?(s.cd>99?'1/wave':'CD '+(k=='dash'?dcd():s.cd)+'s'):cost+' SP'}</small>`:'Empty';
    b.onclick=()=>{if(sel!=k){sel=k;menu();return}if(!own){if(S.sp<cost||need)return;S.sp-=cost;S.own.push(k)}else if(i>=0)S.slots.splice(i,1);else if(S.slots.length<3)S.slots.push(k);save();menu()};
    box.append(b)};
@@ -197,13 +232,14 @@ function menu(){
   for(const [id,name,color] of TYPES){const box=row(name,color);COST.forEach((cost,t)=>add(box,id+(t+1),cost,color))}
   p.insertAdjacentHTML('beforeend',info);
  }
- p.style.minHeight='';globalThis.scrollTo?.(0,y);
+ fx(p.querySelector('#inf'));p.style.minHeight='';globalThis.scrollTo?.(0,y);
 }
 function start(){
  const r=S.run;if(!r)S.games++;save();keys={};joyEnd();
  G={x:5,y:5,dx:0,dy:-1,hp:maxHp(),wave:1,t:WAVE,spawn:0,inv:0,sh:0,slow:0,rest:0,dead:false,b:[],cd:{},ds:0,ux:0,uy:0,trail:[],un:0,oath:false,foes:[],bonus:0,hit:null,shots:[],fx:0,fc:'',ten:0,hon:0,near:false,rot:0,blade:0,ba:0,mom:0,ch:3,chT:10,lock:{},grd:0,ga:0,dg:0,rain:0,rt:0,bcd:0};
- if(r){G.wave=r.wave;G.hp=r.hp;G.cd={...r.cd};G.ch=r.ch;G.oath=r.oath;G.t=WAVE+r.wave-1}
- foes();G.x=G.y=G.L/2;
+ if(r&&r.snap){G=JSON.parse(r.snap);if(G.hit)G.hit=new Set(G.hit.set.map(i=>G.foes[i]));for(const q of G.shots)if('own' in q)q.own=G.foes[q.own]||{}}
+ else{if(r){G.wave=r.wave;G.hp=r.hp;G.cd={...r.cd};G.ch=r.ch;G.oath=r.oath;G.t=WAVE+r.wave-1}
+ foes();G.x=G.y=G.L/2}
  $('menu').hidden=true;$('game').hidden=false;$('game').classList.remove('over','load');
  $('joy').hidden=S.mode!='pe';
  $('pad').classList.toggle('pe',S.mode=='pe');$('game').classList.toggle('pe',S.mode=='pe');
@@ -245,7 +281,7 @@ function dm(f){if(f.spike)return 8;return{boss:10,sab:5,chaser:3,split:8,mini:2,
 function hurt(f,d){if(G.pun)d*=1.25;if(f.type=='boss'&&!f.v&&!f.gr&&!f.st&&f.act>0&&f.m==3)G.hp-=d*2;else f.hp-=f.spike?d/2:d}
 function foes(){
  G.foes=[];G.shots=[];G.beams=[];G.bt=1;G.boss=G.wave%10==0;G.bi=(G.wave/10-1)%4;G.bm=G.boss&&G.wave>40?1.25:1;G.L=Math.min(20,10+2*Math.floor((G.wave-1)/10));G.t=(WAVE+G.wave-1)*(G.boss?2:1);
- G.dur=G.t;G.ot=0;G.hz=[];G.swords=[];G.jd=null;G.bombs=[];G.plat=false;G.vy=0;G.jh=0;G.m=G.bm;G.had=true;if(G.boss){G.foes=[{type:'boss',in:1,x:G.L/2,y:G.L/2,hp:[60,80,100,120][G.bi]*G.bm,max:[60,80,100,120][G.bi]*G.bm,st:G.bi==3,v:G.bi==1,gr:G.bi==2,t:2,act:0,m:0,vx:0,vy:0,a:0}];return}
+ G.el=0;G.ot=0;G.hz=[];G.swords=[];G.jd=null;G.bombs=[];G.plat=false;G.vy=0;G.jh=0;G.m=G.bm;G.had=true;if(G.boss){G.foes=[{type:'boss',in:1,x:G.L/2,y:G.L/2,hp:[60,80,100,120][G.bi]*G.bm,max:[60,80,100,120][G.bi]*G.bm,st:G.bi==3,v:G.bi==1,gr:G.bi==2,t:2,act:0,m:0,vx:0,vy:0,a:0}];return}
  for(const [type,from,step] of [['shooter',4,.2],['chaser',6,.1],['sab',10,0],['split',12,0],['blitz',12,0]]){
  if(G.wave<from)continue;if(type=='blitz'&&Math.random()>=.25)continue;if(type=='split'&&Math.random()>=.05*(G.wave-11))continue;
  let n=1;for(let j=from;j<G.wave;j++)if(Math.random()<step)n++;
@@ -306,7 +342,7 @@ function update(dt){
   G.b=G.b.filter(b=>{const x=b.x-G.x,y=b.y-G.y;if(Math.abs(x*co+y*si-1)>=.22||Math.abs(y*co-x*si)>=.6)return true;G.hp=Math.min(maxHp(),G.hp+3);return false});
  }
  if(G.wave>=9&&!G.boss){G.bt-=dt;if(G.bt<=0){G.bt+=1;if(Math.random()<.2+.05*(G.wave-9))G.beams.push({x:Math.random()*G.L,y:Math.random()*G.L,a:Math.random()*3.14,t:0,k:0})}}
- const h0=G.hp;if(G.oath)G.ot+=dt;
+ const h0=G.hp;G.el+=dt;if(G.oath)G.ot+=dt;
  G.bcd-=dt;G.hz=G.hz.filter(z=>{z.t+=dt;z.x+=z.vx*dt;if(z.t>=z.warn&&G.bcd<=0&&G.x+.2>z.x&&G.x-.2<z.x+z.w&&G.y+.2>z.y&&G.y-.2<z.y+z.h){if(G.dg>0)evade();else if(!(G.ev>0)){G.hp-=3*G.bm*(G.mom>0?.5:1);G.bcd=.2}}return z.t<z.end});G.beams=G.beams.filter(m=>{m.t+=dt;const n=m.n||5;if(m.s&&m.t>1)m.a+=m.s*dt;if(m.k<n&&m.t>=1+m.k*.2){m.k++;if(Math.abs((G.x-m.x)*Math.sin(m.a)-(G.y-m.y)*Math.cos(m.a))<.45&&!(m.g&&G.bcd>0)){if(G.dg>0)evade();else if(!(G.ev>0)){G.hp-=G.bm*(G.mom>0?.5:1);if(m.g)G.bcd=.15}}}return m.t<1.4+n*.2});
  G.bombs=G.bombs.filter(m=>{const was=m.t;m.t-=dt;
   if(was>0&&m.t<=0){for(const f of G.foes)if(Math.hypot(f.x-m.x,f.y-m.y)<2.5)hurt(f,8);if(Math.hypot(G.x-m.x,G.y-m.y)<2.5)G.hp-=G.mom>0?4:8}
@@ -390,7 +426,7 @@ function update(dt){
  if(G.pun&&G.hp<h0)G.hp-=(h0-G.hp)*.25;
  if(G.hp<=0){G.dead=true;G.end=G.wave;let t=Math.floor((5*S.lv*(S.lv-1)+S.xp)*.75);S.lv=1;while(t>=S.lv*10){t-=S.lv*10;S.lv++}S.xp=t;S.run={wave:Math.floor((G.wave-1)/10)*10+1,hp:maxHp(),cd:{},ch:3,oath:false};save();G.dt=0;G.hold=0;G.ds=0;G.jd=null;$('game').classList.add('over');return}
  if(G.t<=0||(G.had&&!G.foes.length)){
-  const before=S.lv,k=G.foes.length?1:2;G.clear=G.had&&!G.foes.length;G.got=Math.round((G.boss?[20,30,50,70][G.bi]*k:5+G.bonus+G.foes.reduce((a,f)=>a+(f.type=='sab'?4:f.type=='shooter'||f.type=='chaser'||f.type=='blitz'?2:0),0))*(1+(G.oath?1:G.broke?Math.min(1,G.ot/G.dur):0)*(.25+.01*(G.wave-1)+(S.tree.vow?.2:0))));if(G.boss)S.lv+=k;S.xp+=G.got;S.sp+=G.gsp=1+Math.floor((G.wave-1)/10);G.bonus=0;G.foes=[];
+  const before=S.lv,k=G.foes.length?1:2;G.clear=G.had&&!G.foes.length;G.got=Math.round((G.boss?[20,30,50,70][G.bi]*k:5+G.bonus+G.foes.reduce((a,f)=>a+(f.type=='sab'?4:f.type=='shooter'||f.type=='chaser'||f.type=='blitz'?2:0),0))*(1+(G.oath||G.broke?(S.tree.breaking?Math.min(1,G.ot/(G.el||1)):1):0)*(.25+.01*(G.wave-1)+(S.tree.vow?.2:0))));if(G.boss)S.lv+=k;S.xp+=G.got;S.sp+=G.gsp=1+Math.floor((G.wave-1)/10);G.bonus=0;G.foes=[];
   while(S.xp>=S.lv*10){S.xp-=S.lv*10;S.lv++}
   S.best=Math.max(S.best,G.wave);save();
   G.hp=Math.min(maxHp(),G.hp+2*(S.lv-before)+maxHp()*.25);
@@ -428,6 +464,9 @@ function draw(){
  if(G.grd>0){c.save();c.translate(G.x*60,G.y*60);c.rotate(G.ga);c.fillStyle='#44dd44';c.fillRect(56,-30,8,60);c.restore()}
  for(const m of G.bombs){c.strokeStyle='#ff9900';c.lineWidth=m.t<=0?14:5;c.globalAlpha=m.t<=0?1:(m.t*8|0)%2?.2:1;c.beginPath();c.arc(m.x*60,m.y*60,150,0,7);if(m.t<=0){c.fillStyle='#ff9900';c.fill()}else c.stroke()}c.globalAlpha=1;c.lineWidth=4;c.strokeStyle=c.fillStyle='#fff';
  if(G.jd){const j=G.jd;c.save();c.translate(G.x*60,G.y*60);c.rotate(j.a);c.fillStyle='#ffee33';if(j.t<.5){c.globalAlpha=.5;c.fillRect(20,-2,1500,4)}else{const w=Math.min(1500,(j.t-.5)*5400);c.fillRect(20,-30,w,60);c.beginPath();c.arc(20+w,0,30,-1.57,1.57);c.fill();c.fillStyle='#fff';c.fillRect(20,-10,w,20)}c.restore()}
+ if(G.jd&&G.jd.t>=.5){const j=G.jd,X=G.x*60,Y=G.y*60,W=G.L*60,u=Math.cos(j.a),v=Math.sin(j.a),d=Math.min(u>0?(W-X)/u:u<0?-X/u:1e9,v>0?(W-Y)/v:v<0?-Y/v:1e9);
+  if(20+(j.t-.5)*5400>=d){c.fillStyle='#ffee33';for(let i=0;i<7;i++){const q=(performance.now()/220+i*.37)%1,a=j.a+Math.PI+(i-3)*.32,z=3+6*(1-q);c.globalAlpha=1-q*.7;c.fillRect(X+u*d+Math.cos(a)*q*60-z/2,Y+v*d+Math.sin(a)*q*60-z/2,z,z)}c.globalAlpha=1;c.fillStyle='#fff'}}
+ if(G.pur>0){c.fillStyle='#44dd44';for(let i=0;i<5;i++){const q=(performance.now()/900+i/5)%1,px=G.x*60+(i-2)*11,py=G.y*60+16-q*48;c.globalAlpha=1-q;c.fillRect(px-6,py-2,12,4);c.fillRect(px-2,py-6,4,12)}c.globalAlpha=1;c.fillStyle='#fff'}
  for(const s of G.swords){c.save();c.translate(s.x*60,s.y*60);c.rotate(s.a||0);c.fillStyle='#ff4444';c.beginPath();c.moveTo(34,0);c.lineTo(16,-9);c.lineTo(-22,-6);c.lineTo(-22,6);c.lineTo(16,9);c.fill();c.fillRect(-28,-15,6,30);c.restore()}
  if(G.blade>0){c.save();c.translate(G.x*60,G.y*60);c.rotate(G.ba);c.fillStyle='#ff4444';c.beginPath();c.moveTo(48,-9);c.lineTo(86,-7);c.lineTo(104,0);c.lineTo(86,7);c.lineTo(48,9);c.closePath();c.fill();c.fillRect(42,-18,7,36);c.fillRect(28,-4,14,8);c.fillRect(22,-6,7,12);
   c.fillStyle='#ffc4c4';c.fillRect(50,-2,40,4);c.restore()}
@@ -442,11 +481,11 @@ function draw(){
  if(G.load){const word=G.load=='RESET'?'Resetting':'Loading';c.fillStyle='#000';c.fillRect(0,0,600,600);c.fillStyle='#fff';c.font='bold 44px system-ui,sans-serif';c.textAlign='left';const bx=300-c.measureText(word+'...').width/2;c.fillText(word+'.'.repeat(1+(G.lt*3|0)%3),bx,315);c.textAlign='center'}
  $('info').textContent=`Wave ${G.wave}`;
  $('en').hidden=!S.tree.emax;$('en').firstChild.style.height=(S.en||0)+'%';
- const mx=maxHp(),cells=Math.ceil(mx/10),h=$('hp');if(h.childElementCount!==cells)h.innerHTML='<i></i>'.repeat(cells);
- for(let i=0;i<cells;i++)h.children[i].style.setProperty('--f',Math.max(0,Math.min(1,(G.hp-i*10)/Math.min(10,mx-i*10)))*100+'%');
+ const mx=maxHp(),cells=Math.ceil(mx/10),h=$('hp');const hk=mx+':'+Math.round(G.hp*2.2);if(h.dataset.k!==hk){h.dataset.k=hk;if(h.childElementCount!==cells)h.innerHTML='<i></i>'.repeat(cells);
+ for(let i=0;i<cells;i++)h.children[i].style.setProperty('--f',Math.max(0,Math.min(1,(G.hp-i*10)/Math.min(10,mx-i*10)))*100+'%');}
  $('lv').textContent=`Lv ${S.lv}`;$('hpn').textContent=`HP ${Math.max(0,Math.ceil(G.hp))}/${mx}`;
  const w=$('win');w.hidden=!(G.rest>0&&!G.dead);
- if(!w.hidden){const t=`<b>${G.clear?'YOU WON':'YOU SURVIVED'}</b><br>+${G.got} XP and +${G.gsp} SP${G.up?`<br>Level increased! +${G.up} Lv`:''}`;if(w.dataset.t!==t){w.dataset.t=t;w.innerHTML=t}}
+ if(!w.hidden){const t=`<b>${G.clear?'YOU WON':'YOU SURVIVED'}</b><br>+${G.got} XP and +${G.gsp} SP${G.up?`<br>Level increased! +${G.up} Lv`:''}`;if(w.dataset.t!==t){w.dataset.t=t;w.innerHTML=t;fx(w)}}
  $('msg').textContent=G.dead?`You lost on wave ${G.end}. Lost 25% of total XP. Restart from wave ${S.run?.wave||1}.`:G.rest>0?'':`Survive ${Math.ceil(G.t)}s`;
  S.slots.forEach((k,i)=>{const b=$('s'+k),cd=Math.ceil(G.cd[k]||0),t=`${SK[k].n}<small>${k=='det1'&&G.oath&&S.tree.breaking?'Break':(G.oath&&k!='det1')||G.blade>0||G.lock[k]>0?'Locked':k=='jus2'&&cd<=0?G.ch+'/3':cd>99?'Used':cd>0?cd+'s':SK[k].cd>99?'1/wave':'CD '+(k=='dash'?dcd():SK[k].cd)+'s'}</small>`;if(b&&b.dataset.t!=t){b.dataset.t=t;b.innerHTML=t;b.style.opacity=t.includes('>Break<')?1:cd>0||G.oath||(k=='jus2'&&G.ch<1)||t.includes('Locked')?.4:1}});
 }
@@ -456,6 +495,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!G)return;keys[k]=
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(G&&S.slots[k-1]=='jus3')endJ()});
 $('c').onpointermove=e=>{if(G&&G.jd&&e.pointerType=='mouse'){const r=$('c').getBoundingClientRect(),q=G.L/r.width;G.jd.a=Math.atan2((e.clientY-r.top)*q-G.y,(e.clientX-r.left)*q-G.x)}};
 addEventListener('blur',()=>keys={});
+addEventListener('pagehide',stash);document.addEventListener('visibilitychange',()=>{if(document.hidden)stash()});
 const J=$('joy');
 function joyMove(e){const r=J.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/45,y=(e.clientY-r.top-r.height/2)/45;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy={x,y};$('knob').style.transform=`translate(${x*39}px,${y*39}px)`}
 function joyEnd(){joy={x:0,y:0};$('knob').style.transform=''}
@@ -468,10 +508,11 @@ function pick(x,y){return y>370&&y<450?(x>80&&x<260?'RESET':x>340&&x<520?'LOAD':
 function choose(o){if(G.load)return;G.load=o;G.lt=0;$('game').classList.add('load')}
 $('c').onpointerdown=e=>{if(!G||!G.dead||G.dt<=3.5)return;const r=$('c').getBoundingClientRect(),o=pick((e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height);if(o)choose(o)};
 $('quit').onclick=menu;
-$('reset').onclick=()=>{const b=$('reset');if(b.textContent=='Reset game'){b.textContent='Tap again to erase all progress';return}Object.assign(S,{lv:1,xp:0,best:0,games:0,sp:0,own:[],slots:['dash'],run:null,tree:{},en:0});tab='';save();menu()};
+$('reset').onclick=()=>{const b=$('reset');if(b.textContent=='Reset game'){b.textContent='Tap again to erase all progress';return}Object.assign(S,{lv:1,xp:0,best:0,games:0,sp:0,own:[],slots:['dash'],run:null,tree:{},en:0,saves:[null,null,null]});tab='';save();menu()};
 $('bStat').onclick=()=>{tab=tab=='stat'?'':'stat';menu()};
 $('bMod').onclick=()=>{tab=tab=='mod'?'':'mod';menu()};
 $('bTree').onclick=()=>{tab=tab=='tree'?'':'tree';sel='';menu()};
+$('bSave').onclick=()=>{tab=tab=='save'?'':'save';warn=-1;menu()};
 $('bSkill').onclick=()=>{tab=tab=='skill'?'':'skill';menu()};
 menu();requestAnimationFrame(loop);cloudLoad();
 </script>
