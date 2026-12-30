@@ -79,7 +79,7 @@ small{opacity:.7;display:block}
 </head>
 <body>
 <main id="menu">
- <h1>â¼ Dodg</h1>
+ <h1>◼ Dodg</h1>
  <div class="row"><button id="pc">PC: WASD / Arrows</button><button id="pe">PE: Joystick</button></div>
  <button id="start">Start</button>
  <div class="row"><button id="bStat">Stat</button><button id="bSkill">Skills</button><button id="bMod">Modifier</button><button id="bTree">Upgrade</button><button id="bSave">Save</button></div>
@@ -173,7 +173,7 @@ function menu(){
    const n=tl(id),first=S.own.includes(id+'1'),det=id=='det';
    row.insertAdjacentHTML('beforeend',`<div class="col" style="--c:${color}"><p style="color:${color}">${name}</p></div>`);const box=row.lastChild;
    const end=(k,on,reach)=>{const b=document.createElement('button');b.disabled=true;b.className=on?'end on':reach?'end':'end lock';b.style.borderColor=color;b.innerHTML=on||reach?`<span>${SK[k].n}</span>`:'';box.append(b)};
-   const node=(host,key,label,cost,got,req,buy,desc)=>{const b=document.createElement('button'),ok=got||req;b.className=got?'node on':ok?'node':'node lock';b.disabled=!ok;b.style.borderColor=color;b.innerHTML=ok?`<span>${got?'â':cost+' SP'}</span>`:'';
+   const node=(host,key,label,cost,got,req,buy,desc)=>{const b=document.createElement('button'),ok=got||req;b.className=got?'node on':ok?'node':'node lock';b.disabled=!ok;b.style.borderColor=color;b.innerHTML=ok?`<span>${got?'✓':cost+' SP'}</span>`:'';
     const tip=`<div id="inf" style="position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#000;border:2px solid ${color};padding:10px;margin-top:10px"><b style="color:${color}">${label}</b><br>${desc}<small>${got?'Unlocked':S.sp<cost?`Need ${cost} SP`:`Tap again to unlock (${cost} SP)`}</small></div>`;
     if(ok&&sel==key){b.style.outline='3px solid #888';info=tip}
     b.onclick=()=>{if(sel!=key){sel=key;showTip(p,b,tip);return}if(!got&&req&&S.sp>=cost){S.sp-=cost;buy();save();menu()}};
@@ -197,7 +197,7 @@ function menu(){
    const fork=row.lastChild.lastChild,left=fork.children[0],right=fork.children[1];
    const node=(box,key,label,cost,req,desc)=>{const got=!!S.tree[key],id='n'+key,b=document.createElement('button');
     if(box.children.length)box.insertAdjacentHTML('beforeend',`<i class="${req?'on':''}"></i>`);
-    b.style.borderColor='#fff';b.className=got?'node on':'node';b.innerHTML=`<span>${got?'â':cost+' SP'}</span>`;
+    b.style.borderColor='#fff';b.className=got?'node on':'node';b.innerHTML=`<span>${got?'✓':cost+' SP'}</span>`;
     const tip=`<div id="inf" style="position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#000;border:2px solid #fff;padding:10px;margin-top:10px"><b>${label}</b><br>${desc}<small>${got?'Unlocked':!req?'Unlock the previous node first':S.sp<cost?`Need ${cost} SP`:`Tap again to unlock (${cost} SP)`}</small></div>`;
     if(sel==id){b.style.outline='3px solid #888';info=tip}
     b.onclick=()=>{if(sel!=id){sel=id;showTip(p,b,tip);return}if(!got&&req&&S.sp>=cost){S.sp-=cost;S.tree[key]=1;save();menu()}};
